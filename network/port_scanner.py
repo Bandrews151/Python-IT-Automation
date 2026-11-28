@@ -1,6 +1,14 @@
 
 #!/usr/bin/env python3
 
+"""
+TCP Port Scanner - Network Diagnostics Utility
+
+Scans a target IP address or hostname for open TCP ports.
+Supports individual ports and port ranges, configurable connection
+timeouts, service identification, and scan result summaries.
+"""
+
 import argparse
 import socket
 from datetime import datetime
