@@ -35,7 +35,7 @@ networking, and troubleshooting tasks.
 - Coming soon
 
 ### Utilities
-- Coming soon
+- IP Address Validator
 
 ## Requirements
 
