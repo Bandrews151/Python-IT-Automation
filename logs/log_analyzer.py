@@ -1,6 +1,14 @@
 
 #!/usr/bin/env python3
 
+"""
+Log Analyzer - IT Utility
+
+Parses and analyzes log files to identify events by severity and keyword.
+Supports filtering log entries, generating summary statistics, identifying
+unparsed lines, and exporting analysis reports.
+"""
+
 import argparse
 import re
 from collections import Counter
