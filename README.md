@@ -84,7 +84,29 @@ Tools for examining system logs and supporting troubleshooting workflows.
 
 | Utility | Description |
 |---|---|
-| Log Analyzer | Analyzes log files to help identify relevant entries and troubleshooting information. |
+| Log Analyzer | Parses timestamped log entries, identifies severity levels, filters results by severity or keyword, generates summary statistics, identifies malformed entries, and exports analysis reports to text files. |
+
+**Example Usage:**
+
+Analyze a log file:
+
+    python3 logs/log_analyzer.py tests/sample.log
+
+Filter by severity:
+
+    python3 logs/log_analyzer.py tests/sample.log -s ERROR
+
+Search for a keyword:
+
+    python3 logs/log_analyzer.py tests/sample.log -k authentication
+
+Display summary only:
+
+    python3 logs/log_analyzer.py tests/sample.log --summary-only
+
+Export an analysis report:
+
+    python3 logs/log_analyzer.py tests/sample.log -o report.txt
 
 ### General Utilities
 
