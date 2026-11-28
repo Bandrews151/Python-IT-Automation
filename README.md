@@ -29,6 +29,7 @@ networking, and troubleshooting tasks.
 
 ### System
 - System Information Collector
+- Disk Usage Monitor
 
 ### Log Analysis
 - Coming soon
