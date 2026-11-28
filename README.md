@@ -25,9 +25,10 @@ networking, and troubleshooting tasks.
 
 ### Network
 - DNS Lookup Utility
+- Network Ping Tester
 
 ### System
-- Coming soon
+- System Information Collector
 
 ### Log Analysis
 - Coming soon
