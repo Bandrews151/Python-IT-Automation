@@ -35,10 +35,14 @@ Python-IT-Automation/
 ├── utilities/
 │   ├── ip_validator.py
 │   └── password_generator.py
+├── tests/
+│   └── sample.log
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
+
+---
 
 ## Available Tools
 
@@ -54,7 +58,7 @@ Tools designed to assist with network connectivity, address resolution, and basi
 
 #### TCP Port Scanner
 
-Features:
+**Features:**
 - Scan individual ports or custom port ranges.
 - Resolve hostnames to IPv4 addresses.
 - Identify open and closed TCP ports.
@@ -62,7 +66,7 @@ Features:
 - Configure connection timeouts.
 - Generate scan summary statistics.
 
-Example:
+**Example Usage:**
 
 ```bash
 python3 network/port_scanner.py 127.0.0.1 -p 1-1024
@@ -76,7 +80,86 @@ Utilities focused on system information, resource monitoring, and process manage
 |---|---|
 | System Information Collector | Retrieves system and hardware information. |
 | Disk Usage Monitor | Monitors disk utilization and storage thresholds. |
-| Process Monitor | Provides visibility into running system processes. |
+| Process Monitor | Tracks running processes, CPU and memory utilization, and supports live process monitoring. |
+
+#### Process Monitor
+
+A process and resource monitoring utility built with Python and `psutil`. Provides visibility into running processes and helps identify applications consuming significant system resources.
+
+**Features:**
+- Enumerate currently running system processes.
+- Display process IDs (PID), process names, usernames, CPU utilization, and memory utilization.
+- Measure CPU usage over a sampling interval.
+- Sort processes by CPU or memory consumption.
+- Filter processes by name.
+- Limit the number of displayed processes.
+- Continuously monitor processes with configurable refresh intervals.
+- Combine filtering, sorting, and display options.
+- Validate command-line arguments and handle inaccessible or terminated processes.
+- Support graceful shutdown using `Ctrl+C`.
+
+**Example Usage:**
+
+Display running processes (default: top 20 by CPU utilization):
+
+```bash
+python3 system/process_monitor.py
+```
+
+Sort by CPU utilization:
+
+```bash
+python3 system/process_monitor.py --sort cpu
+```
+
+Sort by memory utilization:
+
+```bash
+python3 system/process_monitor.py --sort memory
+```
+
+Filter processes by name:
+
+```bash
+python3 system/process_monitor.py --filter code
+```
+
+Limit displayed processes:
+
+```bash
+python3 system/process_monitor.py --limit 10
+```
+
+Enable continuous monitoring:
+
+```bash
+python3 system/process_monitor.py --watch
+```
+
+Configure the refresh interval:
+
+```bash
+python3 system/process_monitor.py --watch --interval 5
+```
+
+Combine filtering, sorting, and display limits:
+
+```bash
+python3 system/process_monitor.py --watch --interval 5 --sort memory --limit 10 --filter code
+```
+
+Press `Ctrl+C` to stop continuous monitoring.
+
+**Command-Line Arguments:**
+
+| Argument | Description | Default |
+|---|---|---|
+| `-f`, `--filter` | Filter processes by name. | None |
+| `-s`, `--sort` | Sort by CPU or memory utilization. | CPU |
+| `-l`, `--limit` | Maximum number of processes displayed. | 20 |
+| `-w`, `--watch` | Enable continuous monitoring. | Disabled |
+| `-i`, `--interval` | Refresh interval in seconds. | 3 |
+| `-h`, `--help` | Display available arguments. | N/A |
 
 ### Log Analysis
 
@@ -86,27 +169,49 @@ Tools for examining system logs and supporting troubleshooting workflows.
 |---|---|
 | Log Analyzer | Parses timestamped log entries, identifies severity levels, filters results by severity or keyword, generates summary statistics, identifies malformed entries, and exports analysis reports to text files. |
 
+#### Log Analyzer
+
+**Features:**
+- Parse timestamped log entries.
+- Identify INFO, WARNING, ERROR, and CRITICAL severity levels.
+- Identify malformed or unrecognized log entries.
+- Filter entries by severity.
+- Search log messages using case-insensitive keyword matching.
+- Generate summary statistics.
+- Export analysis reports to text files.
+- Display summary statistics without listing individual entries.
+
 **Example Usage:**
 
 Analyze a log file:
 
-    python3 logs/log_analyzer.py tests/sample.log
+```bash
+python3 logs/log_analyzer.py tests/sample.log
+```
 
 Filter by severity:
 
-    python3 logs/log_analyzer.py tests/sample.log -s ERROR
+```bash
+python3 logs/log_analyzer.py tests/sample.log -s ERROR
+```
 
 Search for a keyword:
 
-    python3 logs/log_analyzer.py tests/sample.log -k authentication
+```bash
+python3 logs/log_analyzer.py tests/sample.log -k authentication
+```
 
 Display summary only:
 
-    python3 logs/log_analyzer.py tests/sample.log --summary-only
+```bash
+python3 logs/log_analyzer.py tests/sample.log --summary-only
+```
 
 Export an analysis report:
 
-    python3 logs/log_analyzer.py tests/sample.log -o report.txt
+```bash
+python3 logs/log_analyzer.py tests/sample.log -o report.txt
+```
 
 ### General Utilities
 
@@ -125,9 +230,10 @@ Standalone tools designed for common IT and administrative tasks.
 - Python 3
 
 **Libraries & Modules**
-- Standard Python library
+- Python Standard Library
+- `psutil`
 - Socket programming
-- Argument parsing
+- `argparse`
 - System and process monitoring libraries
 
 **Technical Areas**
@@ -135,7 +241,9 @@ Standalone tools designed for common IT and administrative tasks.
 - TCP/IP networking
 - DNS resolution
 - Network diagnostics
-- Resource monitoring
+- TCP port scanning
+- CPU and memory monitoring
+- Process management
 - Log analysis
 - Automation and scripting
 - Input validation and error handling
@@ -162,10 +270,26 @@ git clone https://github.com/Bandrews151/Python-IT-Automation.git
 cd Python-IT-Automation
 ```
 
+### Create a Virtual Environment
+
+**Linux/macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows:**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
 ### Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Run a Utility
@@ -178,7 +302,7 @@ Example:
 python3 network/dns_lookup.py
 ```
 
-Refer to individual scripts for available arguments and usage instructions.
+Refer to individual scripts and their help menus for available arguments and usage instructions.
 
 ---
 
@@ -210,4 +334,5 @@ Network diagnostic and scanning utilities should only be used against systems an
 **Brandon Andrews**
 
 GitHub: [@Bandrews151](https://github.com/Bandrews151)
+
 
