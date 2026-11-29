@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 
 """
-IP Address Validator - Network Utility
+Secure Password Generator - Security Utility
 
-Validates IPv4 and IPv6 addresses and reports address information,
-including IP version, private address status, loopback status,
-and global address classification.
+Generates cryptographically secure random passwords using Python's
+secrets module. Supports configurable password length and selectable
+character categories, including uppercase letters, lowercase letters,
+digits, and special characters.
 """
 
 import argparse
