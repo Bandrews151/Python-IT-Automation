@@ -1,5 +1,13 @@
-
 #!/usr/bin/env python3
+
+"""
+Process Monitor - System Administration Utility
+
+Monitors running system processes and reports resource utilization,
+including CPU and memory usage. Supports sorting processes, filtering
+by process name, limiting displayed results, and continuous monitoring
+with configurable refresh intervals.
+"""
 
 import argparse
 import os
