@@ -1,3 +1,10 @@
+"""
+IP Address Validator - Network Utility
+
+Validates IPv4 and IPv6 addresses and reports address information,
+including IP version, private address status, loopback status,
+and global address classification.
+"""
 
 import argparse
 import ipaddress
