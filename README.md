@@ -92,7 +92,7 @@ A network connectivity utility designed to test communication with remote hosts 
 Run the utility:
 
 ```bash
-python network/ping_test.py
+python network/ping_test.py [target ip or hostname]
 ```
 
 Refer to the script's help menu and input prompts for additional usage information.
